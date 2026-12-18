@@ -23,7 +23,15 @@ class CartPage {
     
     async getProductNames() {
         return await this.productNames.allTextContents();
+    }
 
+    async getProductQuantity() {
+        return Number(await this.quantity.textContent());
+    }
+
+    async getProductPrice() {
+        const price = await this.productPrices.textContent();
+        return Number(price.replace('$', ''));
     }
 
 
