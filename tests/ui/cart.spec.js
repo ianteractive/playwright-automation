@@ -28,9 +28,25 @@ test.describe('Shopping Test Suite', () => {
     test('should display one cart item', async ({ cartPage }) => {
         await cartPage.navigate();
 
-        const itemCount = cartPage.getCartItemCount();
+        const itemCount = await cartPage.getCartItemCount();
 
-        expect(itemCount).toBe(6);
+        expect(itemCount).toBe(1);
+    });
+
+    test('should display product quantity as one', async ({ cartPage }) => {
+        await cartPage.navigate();
+
+        const quantity = await cartPage.getProductQuantity();
+
+        expect(quantity).toBe(1);
+    });
+
+    test('should display the correct product price', async ({ cartPage }) => {
+        await cartPage.navigate();
+
+        const price = await cartPage.getProductPrice();
+
+        expect(price).toBe(29.99);
     });
 
 });
