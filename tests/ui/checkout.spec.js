@@ -66,6 +66,38 @@ test.describe('Checkout Test Suite', () => {
             .toContainText('Error: Postal Code is required');
     });
 
+    test('verify checkout overview', async ({ checkoutPage, page }) => {
+        await checkoutPage.fillCustomerInformation (
+            checkoutData.validCustomer.firstName,
+            checkoutData.validCustomer.lastName,
+            checkoutData.validCustomer.postalCode
+        );
+        await checkoutPage.continueCheckout();
+        await expect(page).toHaveURL(/checkout-step-two.html/);
+
+        const subTotal = await checkoutPage.getItemSubTotal();
+        const tax = await checkoutPage.getTax();
+        const total = await checkoutPage.getTotal();
+
+        expect(subTotal).toBe(29.99);
+        expect(tax).toBeGreaterThan(0);
+        expect(total).toBeGreaterThan(0);
+    });
+
+    test('verify complete order', async ({ checkoutPage, page }) => {
+        await checkoutPage.fillCustomerInformation (
+            checkoutData.validCustomer.firstName,
+            checkoutData.validCustomer.lastName,
+            checkoutData.validCustomer.postalCode
+        );
+        await checkoutPage.continueCheckout();
+        await expect(page).toHaveURL(/checkout-step-two.html/);
+
+        await checkoutPage.finishCheckout();
+        await expect(page).toHaveURL(/checkout-complete.html/);
+        await expect(checkoutPage.confirmationMessage)
+                .toHaveText('Thank you for your order!');;
+    });
 
 
 });

@@ -11,6 +11,11 @@ class CheckoutPage {
         this.finishButton = page.locator('[data-test="finish"]');
         this.errorMessage = page.locator('[data-test="error"]');
         this.confirmationMessage = page.locator('.complete-header');
+        this.itemSubTotalLabel = page.locator('[data-test="subtotal-label"]');
+        this.taxLabel = page.locator('[data-test="tax-label"]');
+        this.itemTotalLabel = page.locator('[data-test="total-label"]');
+
+
     }
 
     async startCheckout() {
@@ -30,10 +35,29 @@ class CheckoutPage {
     async finishCheckout() {
         await this.finishButton.click();
     }
+
     async errorMessage() {
         return await this.errorMessage.textContent();
     }
 
+    async confirmationMessage() {
+        return await this.confirmationMessage.textContent();
+    }
+
+    async getItemSubTotal() {
+        const subTotal = await this.itemSubTotalLabel.textContent();
+        return Number(subTotal.replace('Item total: $', ''));
+    }
+
+    async getTax() {
+        const tax = await this.taxLabel.textContent();
+        return Number(tax.replace('Tax: $', ''));
+    }
+
+    async getTotal() {
+        const total = await this.itemTotalLabel.textContent();
+        return Number(total.replace('Total: $', ''));
+    }
 
 
 }
