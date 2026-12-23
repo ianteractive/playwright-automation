@@ -5,9 +5,9 @@ class CartPage {
         //Locators
         this.cartItems = page.locator('.cart_item');
         this.productNames = page.locator('.inventory_item_name');
-        this.productPrices = page.locator('.inventory_item_price');
+        this.productPrices = page.locator('[data-test="inventory-item-price"]');
         this.quantity = page.locator('.cart_quantity');
-        this.removeButton = page.locator('[data-test^="remove-"]');
+        this.removeButton = page.locator('[data-test="remove"]');
         this.continueShoppingButton = page.locator('[data-test="continue-shopping"]');
         this.checkoutButton = page.locator('[data-test="checkout"]');
         

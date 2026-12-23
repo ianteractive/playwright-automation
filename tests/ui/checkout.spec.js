@@ -1,22 +1,12 @@
 import { test, expect } from '../../fixtures/test-fixtures.js';
-import { products } from '../../data/products.js';
-import { users } from '../../data/users.js';
 import { checkoutData } from '../../data/checkout.js';
 
 test.describe('Checkout Test Suite', () => {
-    test.beforeEach(async ({ loginPage, productsPage, cartPage, checkoutPage }) => {
-        await loginPage.navigate();
-        await loginPage.login(users.standard.username, users.standard.password);
-
-        await productsPage.addProductToCart(products.backpack);
-        await cartPage.navigate();
-
-        await checkoutPage.startCheckout();
-        
+    test.beforeEach(async ({ checkoutSession }) => {
     });
 
     test('display checkout information page', async ({ checkoutPage, page }) => {
-        expect(page).toHaveURL(/checkout-step-one.html/);
+        await expect(page).toHaveURL(/checkout-step-one.html/);
 
         await expect(checkoutPage.firstNameInput).toBeVisible();
         await expect(checkoutPage.lastNameInput).toBeVisible();
@@ -30,7 +20,7 @@ test.describe('Checkout Test Suite', () => {
             checkoutData.validCustomer.postalCode
         );
         await checkoutPage.continueCheckout();
-        expect(page).toHaveURL(/checkout-step-two.html/);
+        await expect(page).toHaveURL(/checkout-step-two.html/);
     });
 
     test('validate required first name', async ({ checkoutPage }) => {
@@ -40,7 +30,7 @@ test.describe('Checkout Test Suite', () => {
             checkoutData.validCustomer.postalCode
         );
         await checkoutPage.continueCheckout();
-        expect(checkoutPage.errorMessage)
+        await expect(checkoutPage.errorMessage)
             .toContainText('Error: First Name is required');
     });
 
@@ -51,7 +41,7 @@ test.describe('Checkout Test Suite', () => {
             checkoutData.validCustomer.postalCode
         );
         await checkoutPage.continueCheckout();
-        expect(checkoutPage.errorMessage)
+        await expect(checkoutPage.errorMessage)
             .toContainText('Error: Last Name is required');
     });
 
@@ -62,7 +52,7 @@ test.describe('Checkout Test Suite', () => {
             checkoutData.emptyCustomer.postalCode
         );
         await checkoutPage.continueCheckout();
-        expect(checkoutPage.errorMessage)
+        await expect(checkoutPage.errorMessage)
             .toContainText('Error: Postal Code is required');
     });
 
@@ -84,7 +74,7 @@ test.describe('Checkout Test Suite', () => {
         expect(total).toBeGreaterThan(0);
     });
 
-    test('verify complete order', async ({ checkoutPage, page }) => {
+    test('complete order successfully', async ({ checkoutPage, page }) => {
         await checkoutPage.fillCustomerInformation (
             checkoutData.validCustomer.firstName,
             checkoutData.validCustomer.lastName,
@@ -96,7 +86,7 @@ test.describe('Checkout Test Suite', () => {
         await checkoutPage.finishCheckout();
         await expect(page).toHaveURL(/checkout-complete.html/);
         await expect(checkoutPage.confirmationMessage)
-                .toHaveText('Thank you for your order!');;
+                .toHaveText('Thank you for your order!');
     });
 
 
