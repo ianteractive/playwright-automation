@@ -1,12 +1,10 @@
 import { test, expect } from '../../fixtures/test-fixtures.js';
-import { users } from '../../data/users.js';
 import { products } from '../../data/products.js';
 
 test.describe('Product Page Test Suite', () => {
     
-    test.beforeEach(async ({ loginPage }) => {
-        await loginPage.navigate();
-        await loginPage.login(users.standard.username, users.standard.password);
+    test.beforeEach(async ({ authenticatedUser }) => {
+        
     });
 
     test('should display the inventory page', async ({ page }) => {
